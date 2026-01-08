@@ -1,0 +1,212 @@
+# ChimeraX Publication Figure Generation Script
+# Generates multiple high-quality views for NIH grant
+# Usage: chimerax --nogui tdt_publication_figures.cxc (batch mode)
+# Or: chimerax tdt_publication_figures.cxc (GUI mode)
+
+# Setup for publication quality
+set bgColor white
+lighting soft
+graphics silhouettes true
+set silhouetteWidth 2
+graphics quality higher
+
+# Load structure
+open ../structures/4I27.pdb
+
+# =============================================================================
+# Figure 1: Overall Structure
+# =============================================================================
+log "Generating Figure 1: Overall structure..."
+
+hide atoms
+cartoon
+color bychain
+
+# Color by domain (adjust residue ranges as needed)
+color :1-130 palegreen     # BRCT domain
+color :131-510 skyblue     # Catalytic core
+
+# Highlight active site
+select :343,345,457
+show sel atoms
+style sel stick
+color sel red
+size sel stickRadius 0.2
+~select
+
+# Metal ions
+select :MG,CA,MN,ZN
+show sel atoms
+style sel sphere
+color sel magenta
+size sel atomRadius 1.0
+~select
+
+view
+save ../outputs/figures/Fig1_TdT_overall_chimerax.png width 2400 height 2400 supersample 3
+
+# =============================================================================
+# Figure 2: Active Site Close-up
+# =============================================================================
+log "Generating Figure 2: Active site..."
+
+hide atoms
+cartoon
+color lightgray
+
+# Active site residues
+select :343,345,434,457
+show sel atoms
+style sel stick
+color sel byhetero
+size sel stickRadius 0.25
+
+# Nearby residues
+select sel zr<5
+show sel atoms
+style sel stick
+color sel lightgray
+size sel stickRadius 0.15
+
+# Re-highlight active site
+select :343,345,457
+color sel red
+label sel text "{0.name}{0.number}" height 1.2
+~select
+
+# Metal ions
+select :MG,CA,MN,ZN
+show sel atoms
+style sel sphere
+color sel magenta
+~select
+
+view :343,345,457 clip false
+zoom 0.5
+save ../outputs/figures/Fig2_active_site_chimerax.png width 2400 height 2400 supersample 3
+
+# =============================================================================
+# Figure 3: Surface Representation
+# =============================================================================
+log "Generating Figure 3: Surface representation..."
+
+hide atoms
+hide cartoons
+surface
+
+# Color surface
+color white
+transparency 20
+
+# Color active site on surface
+select :343,345,457
+color sel red target s
+transparency sel 0 target s
+~select
+
+view
+save ../outputs/figures/Fig3_surface_chimerax.png width 2400 height 2400 supersample 3
+
+# =============================================================================
+# Figure 4: Loop Regions (Candidate Insertion Sites)
+# =============================================================================
+log "Generating Figure 4: Loop regions..."
+
+hide surface
+show cartoons
+color lightgray
+
+# Highlight Loop1 region (adjust based on structure)
+select :380-400
+color sel green
+cartoon style sel width 1.5 thickness 1.5
+
+# Show CA atoms as spheres
+show sel atoms
+name CA
+style sel sphere
+size sel atomRadius 0.3
+transparency sel 50
+
+# Active site for reference
+select :343,345,457
+show sel atoms
+style sel stick
+color sel red
+size sel stickRadius 0.2
+~select
+
+view
+save ../outputs/figures/Fig4_loop_regions_chimerax.png width 2400 height 2400 supersample 3
+
+# =============================================================================
+# Figure 5: B-factor (Flexibility) Coloring
+# =============================================================================
+log "Generating Figure 5: B-factor coloring..."
+
+hide atoms
+show cartoons
+
+# Color by B-factor
+color bfactor palette blue:white:red range 10,50
+cartoon style width 1.0 thickness 1.0
+
+# Active site
+select :343,345,457
+show sel atoms
+style sel stick
+color sel yellow
+~select
+
+view
+save ../outputs/figures/Fig5_bfactor_chimerax.png width 2400 height 2400 supersample 3
+
+# =============================================================================
+# Figure 6: Split View (Overall + Active Site)
+# =============================================================================
+log "Generating Figure 6: Split view..."
+
+# Reset to overall view
+hide atoms
+show cartoons
+color :1-130 palegreen
+color :131-510 skyblue
+
+select :343,345,457
+show sel atoms
+style sel stick
+color sel red
+~select
+
+view
+windowsize 4800 2400
+split h
+tile
+
+# Left: overall
+view
+# Right: active site close-up
+view :343,345,457
+zoom 0.5
+
+save ../outputs/figures/Fig6_split_view_chimerax.png supersample 3
+
+# =============================================================================
+# Clean up
+# =============================================================================
+~select
+windowsize 1200 1200
+
+log ""
+log "============================================================"
+log "Figure generation complete!"
+log "Figures saved to ../outputs/figures/"
+log ""
+log "Generated figures:"
+log "  Fig1_TdT_overall_chimerax.png"
+log "  Fig2_active_site_chimerax.png"
+log "  Fig3_surface_chimerax.png"
+log "  Fig4_loop_regions_chimerax.png"
+log "  Fig5_bfactor_chimerax.png"
+log "  Fig6_split_view_chimerax.png"
+log "============================================================"

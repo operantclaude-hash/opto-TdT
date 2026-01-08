@@ -1,0 +1,67 @@
+# ChimeraX Visualization Script for TdT
+# Usage: chimerax tdt_basic_visualization.cxc
+# Or within ChimeraX: open tdt_basic_visualization.cxc
+
+# Load structure
+open ../structures/4I27.pdb
+
+# Basic setup
+set bgColor white
+lighting soft
+graphics silhouettes true
+
+# Overall structure view
+hide atoms
+cartoon
+
+# Color by secondary structure
+color :* bychain
+cartoon style default
+
+# Color by secondary structure type
+color helix cornflower blue
+color strand salmon
+color coil wheat
+
+# Highlight active site residues (D343, D345, E457)
+select :343,345,457
+show sel atoms
+style sel stick
+color sel red
+label sel height 1.5 text "{0.name}{0.number}"
+~select
+
+# Metal binding residues
+select :343,345,434
+show sel atoms
+style sel stick
+color sel orange target a
+~select
+
+# Show metal ions if present
+select :MG,CA,MN,ZN,FE
+show sel atoms
+style sel sphere
+size sel atomRadius 1.2
+color sel magenta
+~select
+
+# Show DNA if present
+select :DA,DT,DG,DC
+show sel atoms
+style sel stick
+color sel cyan
+~select
+
+# Overall view
+view
+
+# Set up for high-quality rendering
+set silhouettes true
+set silhouetteWidth 2
+lighting soft
+graphics quality higher
+
+log "Basic TdT visualization loaded."
+log "Active site residues (343, 345, 457) highlighted in red."
+log "Use 'save filename.png supersample 3' for high-quality images."
