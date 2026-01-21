@@ -1,0 +1,42 @@
+# Simple ChimeraX Script for TdT 4I27 with Insertion Sites
+# Minimal commands to avoid syntax errors
+
+# Load structure
+open ../structures/4I27.pdb
+
+# Setup
+set bgColor white
+lighting soft
+
+# Show cartoon
+cartoon
+
+# Color by B-factor
+color bfactor palette blue:white:red
+
+# Show active site (D343, D345, E457)
+show :343,345,457 atoms
+style :343,345,457 stick
+color :343,345,457 red
+
+# Show top 5 insertion sites as spheres
+show :146,147,230,231,281 atoms
+style :146,147,230,231,281 sphere
+color :146 green
+color :147 limegreen
+color :231 forestgreen
+color :230 yellowgreen
+color :281 seagreen
+
+# Label key residues
+label :146 text "146" height 2
+label :147 text "147" height 2
+label :343,345,457 text "{0.name}{0.number}" height 1.5
+
+# View
+view
+
+# Save image
+save ../outputs/figures/4I27_simple_view.png width 2400 height 2400 supersample 3
+
+# Done - structure is loaded and ready for interactive exploration

@@ -1,0 +1,14 @@
+Chimeric Protein: TdT_NpR3784_Res146_GS6
+Total length: 528 residues
+
+Domain Boundaries:
+  tdt_n_term     :    1- 145
+  linker1        :  146- 151
+  cbcr           :  152- 306
+  linker2        :  307- 312
+  tdt_c_term     :  313- 528
+
+CBCR Domain: NpR3784 (Nostoc)
+Reference: Fushimi et al. 2016
+
+Linker: GSGSGS

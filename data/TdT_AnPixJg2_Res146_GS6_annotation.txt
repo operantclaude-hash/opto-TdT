@@ -1,0 +1,14 @@
+Chimeric Protein: TdT_AnPixJg2_Res146_GS6
+Total length: 523 residues
+
+Domain Boundaries:
+  tdt_n_term     :    1- 145
+  linker1        :  146- 151
+  cbcr           :  152- 301
+  linker2        :  302- 307
+  tdt_c_term     :  308- 523
+
+CBCR Domain: AnPixJg2 (Anabaena)
+Reference: Rockwell et al. 2011
+
+Linker: GSGSGS

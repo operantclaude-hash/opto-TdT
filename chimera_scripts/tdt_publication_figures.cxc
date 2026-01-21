@@ -8,7 +8,6 @@ set bgColor white
 lighting soft
 graphics silhouettes true
 set silhouetteWidth 2
-graphics quality higher
 
 # Load structure
 open ../structures/4I27.pdb
@@ -16,7 +15,7 @@ open ../structures/4I27.pdb
 # =============================================================================
 # Figure 1: Overall Structure
 # =============================================================================
-log "Generating Figure 1: Overall structure..."
+# Generating Figure 1: Overall structure...
 
 hide atoms
 cartoon
@@ -48,7 +47,7 @@ save ../outputs/figures/Fig1_TdT_overall_chimerax.png width 2400 height 2400 sup
 # =============================================================================
 # Figure 2: Active Site Close-up
 # =============================================================================
-log "Generating Figure 2: Active site..."
+# "Generating Figure 2: Active site..."
 
 hide atoms
 cartoon
@@ -88,7 +87,7 @@ save ../outputs/figures/Fig2_active_site_chimerax.png width 2400 height 2400 sup
 # =============================================================================
 # Figure 3: Surface Representation
 # =============================================================================
-log "Generating Figure 3: Surface representation..."
+# "Generating Figure 3: Surface representation..."
 
 hide atoms
 hide cartoons
@@ -110,7 +109,7 @@ save ../outputs/figures/Fig3_surface_chimerax.png width 2400 height 2400 supersa
 # =============================================================================
 # Figure 4: Loop Regions (Candidate Insertion Sites)
 # =============================================================================
-log "Generating Figure 4: Loop regions..."
+# "Generating Figure 4: Loop regions..."
 
 hide surface
 show cartoons
@@ -142,7 +141,7 @@ save ../outputs/figures/Fig4_loop_regions_chimerax.png width 2400 height 2400 su
 # =============================================================================
 # Figure 5: B-factor (Flexibility) Coloring
 # =============================================================================
-log "Generating Figure 5: B-factor coloring..."
+# "Generating Figure 5: B-factor coloring..."
 
 hide atoms
 show cartoons
@@ -164,7 +163,7 @@ save ../outputs/figures/Fig5_bfactor_chimerax.png width 2400 height 2400 supersa
 # =============================================================================
 # Figure 6: Split View (Overall + Active Site)
 # =============================================================================
-log "Generating Figure 6: Split view..."
+# "Generating Figure 6: Split view..."
 
 # Reset to overall view
 hide atoms
@@ -197,16 +196,16 @@ save ../outputs/figures/Fig6_split_view_chimerax.png supersample 3
 ~select
 windowsize 1200 1200
 
-log ""
-log "============================================================"
-log "Figure generation complete!"
-log "Figures saved to ../outputs/figures/"
-log ""
-log "Generated figures:"
-log "  Fig1_TdT_overall_chimerax.png"
-log "  Fig2_active_site_chimerax.png"
-log "  Fig3_surface_chimerax.png"
-log "  Fig4_loop_regions_chimerax.png"
-log "  Fig5_bfactor_chimerax.png"
-log "  Fig6_split_view_chimerax.png"
-log "============================================================"
+# ""
+# "============================================================"
+# "Figure generation complete!"
+# "Figures saved to ../outputs/figures/"
+# ""
+# "Generated figures:"
+# "  Fig1_TdT_overall_chimerax.png"
+# "  Fig2_active_site_chimerax.png"
+# "  Fig3_surface_chimerax.png"
+# "  Fig4_loop_regions_chimerax.png"
+# "  Fig5_bfactor_chimerax.png"
+# "  Fig6_split_view_chimerax.png"
+# "============================================================"

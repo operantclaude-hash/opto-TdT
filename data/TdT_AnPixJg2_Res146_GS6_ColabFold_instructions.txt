@@ -1,0 +1,33 @@
+======================================================================
+ColabFold Instructions
+======================================================================
+
+1. Go to: https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/AlphaFold2.ipynb
+
+2. In the 'query_sequence' field, paste:
+
+>TdT_AnPixJg2_Res146_GS6
+AVKKISQYACQRRTTLNNYNQLFTDALDILAENDELRENEGSCLAFMRASSVLKSLPFPI
+TSMKDTEGIPCLGDKVKSIIEGIIEDGESSEAKAVLNDERYKSFKLFTSVFGVGLKTAEK
+WFRMGFRTLSKIQSDKSLRFTQMQKGSGSGSMTDLQQLLNPQTPGKLKVVDVNDRQVIGN
+SVIDPKNGQHGLISSNQIGAGFVISNQLADVRGYAVSFDVDQGQNLTVKKRGFVYCDPQG
+QLTDMGAVDIFAKRYGPSVTTKGAIQLAVGDPEKFSVSLVGQGSTRKPEQVKHFLGIKPG
+KGSGSGSAGFLYYEDLVSCVNRPEAEAVSMLVKEAVVTFLPDALVTMTGGFRRGKMTGHD
+VDFLITSPEATEDEEQQLLHKVTDFWKQQGLLLYCDILESTFEKFKQPSALDHFQKCFLI
+LKLDHGRVHSEKSGQQEGKGWKAIRVDLVMCPYDRRAFALLGWTGSRQFERDLRRYATHE
+RKMMLDNHALYDRTKRVFLEAESEEEIFAHLGLDYIEPWERNA
+
+3. Settings to use:
+   - num_models: 5 (default)
+   - use_amber: True (for refinement)
+   - num_recycles: 3 (default)
+
+4. Click 'Runtime' → 'Run all'
+
+5. Wait ~20-30 minutes for completion
+
+6. Download the best model (rank_001_*.pdb)
+
+7. Visualize in ChimeraX with grant_figure3 script
+
+======================================================================

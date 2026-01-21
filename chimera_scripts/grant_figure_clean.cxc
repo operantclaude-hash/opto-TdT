@@ -1,0 +1,173 @@
+# ChimeraX Script: Clean Publication Figure
+# Color-coded TdT structure showing:
+#   - Domain architecture
+#   - Top 3 insertion sites
+#   - Active site
+#   - Flexibility (B-factor)
+# NO LABELS - Clean and professional
+
+# Setup for publication quality
+set bgColor white
+lighting soft
+graphics silhouettes true
+set silhouetteWidth 2
+
+# Load structure
+open /Users/jeremylinsley/Documents/protein_modeling/structures/4I27.pdb
+
+# Overall structure view
+hide all
+show cartoons
+
+# =============================================================================
+# Color by Domain Architecture (Modern Color Palette)
+# =============================================================================
+
+# Index finger (149-243): Deep Blue
+color :149-243 #2E86AB
+
+# Fingers (243-302): Teal
+color :243-302 #06A77D
+
+# Palm (303-451): Warm Gray
+color :303-451 #A4A9AD
+
+# Thumb (452-510): Coral
+color :452-510 #F24236
+
+# BRCT region if visible: Light Gray
+color :1-148 #E0E0E0
+
+# =============================================================================
+# Highlight Active Site (Bright Red, Sticks)
+# =============================================================================
+show :343,345,457 atoms
+style :343,345,457 stick
+color :343,345,457 #D62828
+size :343,345,457 stickRadius 0.4
+
+# =============================================================================
+# TOP 3 INSERTION SITES (Green-Yellow Gradient, Large Spheres)
+# =============================================================================
+
+# Site 1: Residue 146-147 (BEST - Electric Green)
+show :146,147 atoms
+style :146,147 sphere
+color :146,147 #06FFA5
+size :146,147 atomRadius 2.5
+transparency :146,147 0
+
+# Site 2: Residue 281 (Lime)
+show :281 atoms
+style :281 sphere
+color :281 #AAFF00
+size :281 atomRadius 2.0
+transparency :281 0
+
+# Site 3: Residue 230-231 (Yellow-Green)
+show :230,231 atoms
+style :230,231 sphere
+color :230,231 #FFE548
+size :230,231 atomRadius 1.8
+transparency :230,231 0
+
+# =============================================================================
+# Brooch Region (Magenta, Small Spheres - Reference Point)
+# =============================================================================
+show :141-145 atoms
+style :141-145 sphere
+color :141-145 #D81159
+size :141-145 atomRadius 0.8
+transparency :141-145 30
+
+# =============================================================================
+# Generate Publication Figures
+# =============================================================================
+
+# Figure 1: Front view - Overall architecture
+view
+save /Users/jeremylinsley/Documents/protein_modeling/outputs/figures/Grant_Clean_Front.png width 3000 height 3000 supersample 3
+
+# Figure 2: Rotated 45° for better depth
+turn y 45
+save /Users/jeremylinsley/Documents/protein_modeling/outputs/figures/Grant_Clean_Angle.png width 3000 height 3000 supersample 3
+
+# Figure 3: Side view showing domain arrangement
+view
+turn y 90
+save /Users/jeremylinsley/Documents/protein_modeling/outputs/figures/Grant_Clean_Side.png width 3000 height 3000 supersample 3
+
+# Figure 4: Top view showing ring architecture
+view
+turn x 90
+save /Users/jeremylinsley/Documents/protein_modeling/outputs/figures/Grant_Clean_Top.png width 3000 height 3000 supersample 3
+
+# Figure 5: Zoom on Top 3 sites with active site context
+view :141-155,230-231,281,343,345,457 clip false
+zoom 0.4
+save /Users/jeremylinsley/Documents/protein_modeling/outputs/figures/Grant_Clean_Sites_Closeup.png width 3000 height 3000 supersample 3
+
+# =============================================================================
+# Alternative: Color by B-factor (Flexibility)
+# =============================================================================
+view
+hide all
+show cartoons
+
+# Color by B-factor: Blue (rigid) → White → Yellow → Red (flexible)
+color bfactor palette blue:white:yellow:red range 20,70
+
+# Keep active site in red
+show :343,345,457 atoms
+style :343,345,457 stick
+color :343,345,457 #D62828
+size :343,345,457 stickRadius 0.4
+
+# Keep top 3 sites as spheres
+show :146,147 atoms
+style :146,147 sphere
+color :146,147 #06FFA5
+size :146,147 atomRadius 2.5
+
+show :281 atoms
+style :281 sphere
+color :281 #AAFF00
+size :281 atomRadius 2.0
+
+show :230,231 atoms
+style :230,231 sphere
+color :230,231 #FFE548
+size :230,231 atomRadius 1.8
+
+# Save B-factor colored version
+save /Users/jeremylinsley/Documents/protein_modeling/outputs/figures/Grant_Clean_Bfactor.png width 3000 height 3000 supersample 3
+
+# =============================================================================
+# Color Key (For Legend - Manual Addition)
+# =============================================================================
+# Domains:
+#   - Index Finger: Deep Blue (#2E86AB)
+#   - Fingers: Teal (#06A77D)
+#   - Palm: Warm Gray (#A4A9AD)
+#   - Thumb: Coral (#F24236)
+#
+# Functional Elements:
+#   - Active Site: Bright Red (#D62828) sticks
+#   - Brooch (141-145): Magenta (#D81159) small spheres
+#
+# Insertion Sites:
+#   - Site 1 (146-147): Electric Green (#06FFA5) - BEST
+#   - Site 2 (281): Lime (#AAFF00)
+#   - Site 3 (230-231): Yellow (#FFE548)
+#
+# B-factor Version:
+#   - Blue: Rigid (B-factor 20)
+#   - White: Moderate (B-factor 45)
+#   - Yellow: Flexible (B-factor 60)
+#   - Red: Highly Flexible (B-factor 70+)
+#
+# All figures: 3000×3000 px, 300 DPI, white background
+# =============================================================================
+
+# Reset view for interactive exploration
+view

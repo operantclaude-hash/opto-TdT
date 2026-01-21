@@ -1,0 +1,106 @@
+# Grant Figure 1: TdT Domain Architecture with Insertion Sites
+# Publication quality for NIH grant application
+# Shows BRCT (blue), Core (wheat), active site (red), insertion sites (green)
+
+# Setup for publication quality
+set bgColor white
+lighting soft
+graphics silhouettes true
+set silhouetteWidth 2
+
+# Load structure
+open ../structures/4I27.pdb
+
+# Overall structure view
+hide all
+show cartoons
+
+# Color domains
+# BRCT domain (residues ~1-130): Blue
+color :1-130 cornflowerblue
+
+# Catalytic core (residues ~131-510): Wheat
+color :131-510 wheat
+
+# Highlight active site residues (D343, D345, E457) in RED
+show :343,345,457 atoms
+style :343,345,457 stick
+color :343,345,457 red
+size :343,345,457 stickRadius 0.3
+
+# Highlight TOP 5 INSERTION SITES in GREEN
+# Site 1: Residue 146 (ALA) - Score: 0.539 - BEST CANDIDATE
+show :146 atoms
+style :146 sphere
+color :146 limegreen
+size :146 atomRadius 2.0
+transparency :146 20
+
+# Site 2: Residue 147 (VAL)
+show :147 atoms
+style :147 sphere
+color :147 limegreen
+size :147 atomRadius 1.8
+transparency :147 20
+
+# Site 3: Residue 231 (ASP)
+show :231 atoms
+style :231 sphere
+color :231 green
+size :231 atomRadius 1.6
+transparency :231 20
+
+# Site 4: Residue 230 (GLU)
+show :230 atoms
+style :230 sphere
+color :230 green
+size :230 atomRadius 1.5
+transparency :230 20
+
+# Site 5: Residue 281 (LYS)
+show :281 atoms
+style :281 sphere
+color :281 forestgreen
+size :281 atomRadius 1.5
+transparency :281 20
+
+# Add labels for key features
+label :146 text "Insertion Site 146" height 2.5 bgColor white
+label :343,345,457 text "Active Site" height 2.0 bgColor white
+
+# View 1: Overall architecture - Front view
+view
+save ../outputs/figures/Grant_Fig1A_TdT_architecture_front.png width 3000 height 3000 supersample 3
+
+# View 2: Rotated 90 degrees to show different angle
+turn y 90
+save ../outputs/figures/Grant_Fig1B_TdT_architecture_side.png width 3000 height 3000 supersample 3
+
+# View 3: Top view showing insertion site relative to active site
+turn x 90
+save ../outputs/figures/Grant_Fig1C_TdT_architecture_top.png width 3000 height 3000 supersample 3
+
+# View 4: Close-up on top insertion site (146) showing distance from active site
+view :146,343,345,457 clip false
+zoom 0.4
+save ../outputs/figures/Grant_Fig1D_insertion_site_closeup.png width 3000 height 3000 supersample 3
+
+# Reset to overall view
+view
+
+# =============================================================================
+# Figure 1 Complete!
+# =============================================================================
+# Generated 4 panels for Grant Figure 1:
+#   A. Front view - overall domain architecture
+#   B. Side view - 90° rotation
+#   C. Top view - showing spatial relationships
+#   D. Close-up - insertion site 146 relative to active site
+#
+# Color scheme:
+#   - BRCT domain: Cornflower blue
+#   - Catalytic core: Wheat
+#   - Active site: Red sticks
+#   - Insertion sites: Green spheres (graded by priority)
+#
+# All saved at 3000x3000 pixels, 300 DPI for publication

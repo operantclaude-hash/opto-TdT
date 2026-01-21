@@ -1,0 +1,111 @@
+# Grant Figure 3: AlphaFold2 TdT-CBCR Chimera Model
+# Use this after running ColabFold prediction
+#
+# INSTRUCTIONS:
+# 1. Replace "YOUR_ALPHAFOLD_MODEL.pdb" below with your downloaded model
+# 2. Update residue ranges if your sequence differs
+# 3. Run in ChimeraX
+
+# Setup for publication quality
+set bgColor white
+lighting soft
+graphics silhouettes true
+set silhouetteWidth 2
+
+# Load AlphaFold model - REPLACE WITH YOUR FILE PATH
+# open /path/to/your_alphafold_model.pdb
+# For now, using placeholder - you'll need to uncomment above and update path
+
+# Based on TdT_AnPixJg2_Res146_GS6:
+# Residues 1-145: TdT N-terminal
+# Residues 146-151: Linker 1
+# Residues 152-301: AnPixJg2 CBCR domain
+# Residues 302-307: Linker 2
+# Residues 308-523: TdT C-terminal
+
+# Overall structure view
+hide all
+show cartoons
+
+# Color domains matching Grant Figure 1
+# TdT N-terminal (1-145): Cornflower blue
+color :1-145 cornflowerblue
+
+# CBCR domain (152-301): Forest green
+color :152-301 forestgreen
+
+# TdT C-terminal (308-523): Wheat
+color :308-523 wheat
+
+# Linkers (146-151, 302-307): Gray
+color :146-151,302-307 gray
+
+# Highlight active site residues (adjust numbering based on insertion)
+# Original TdT active site: D343, D345, E457
+# After insertion at 146: add 162 residues (6+150+6)
+# New positions: 343+162=505, 345+162=507, 457+162=619
+show :505,507,619 atoms
+style :505,507,619 stick
+color :505,507,619 red
+size :505,507,619 stickRadius 0.3
+label :505,507,619 text "Active Site" height 1.5
+
+# Label domains
+label :75 text "TdT N-term" height 2.0 bgColor white
+label :225 text "CBCR Domain" height 2.5 bgColor white
+label :415 text "TdT C-term" height 2.0 bgColor white
+
+# View 1: Overall structure - Front view
+view
+save ../outputs/figures/Grant_Fig3A_chimera_front.png width 3000 height 3000 supersample 3
+
+# View 2: Side view showing domain arrangement
+turn y 90
+save ../outputs/figures/Grant_Fig3B_chimera_side.png width 3000 height 3000 supersample 3
+
+# View 3: Top view
+turn x 90
+save ../outputs/figures/Grant_Fig3C_chimera_top.png width 3000 height 3000 supersample 3
+
+# View 4: Close-up on CBCR-TdT interface
+view :145-160,295-315 clip false
+zoom 0.4
+save ../outputs/figures/Grant_Fig3D_chimera_interface.png width 3000 height 3000 supersample 3
+
+# View 5: Color by AlphaFold confidence (pLDDT)
+# This shows prediction quality
+view
+color bfactor palette red:yellow:cyan:blue
+save ../outputs/figures/Grant_Fig3E_chimera_confidence.png width 3000 height 3000 supersample 3
+
+# Reset view
+hide all
+show cartoons
+color :1-145 cornflowerblue
+color :152-301 forestgreen
+color :308-523 wheat
+view
+
+# =============================================================================
+# Figure 3 Complete!
+# =============================================================================
+# Generated 5 panels for Grant Figure 3:
+#   A. Front view - overall chimera architecture
+#   B. Side view - domain arrangement
+#   C. Top view - spatial organization
+#   D. Interface close-up - CBCR insertion site
+#   E. Confidence coloring - prediction quality
+#
+# Color scheme (matches Figure 1):
+#   - TdT N-terminal: Cornflower blue
+#   - CBCR domain: Forest green
+#   - TdT C-terminal: Wheat
+#   - Linkers: Gray
+#   - Active site: Red sticks
+#
+# All saved at 3000x3000 pixels, 300 DPI for publication
+#
+# NOTE: You need to:
+# 1. Uncomment the "open" command at the top
+# 2. Replace with your actual AlphaFold model path
+# 3. Verify residue numbering matches your sequence

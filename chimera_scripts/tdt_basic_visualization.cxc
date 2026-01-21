@@ -60,8 +60,7 @@ view
 set silhouettes true
 set silhouetteWidth 2
 lighting soft
-graphics quality higher
 
-log "Basic TdT visualization loaded."
-log "Active site residues (343, 345, 457) highlighted in red."
-log "Use 'save filename.png supersample 3' for high-quality images."
+# Basic TdT visualization loaded.
+# Active site residues (343, 345, 457) highlighted in red.
+# Use 'save filename.png supersample 3' for high-quality images.

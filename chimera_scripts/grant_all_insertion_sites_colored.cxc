@@ -1,0 +1,267 @@
+# ChimeraX Script: All 20 Proposed Insertion Sites - Color Coded by Priority
+# For Grant Proposal Figure
+# Color scheme:
+#   - Priority 1-5 (HIGH mechanistic coupling): Green spectrum
+#   - Priority 6-10 (MODERATE-HIGH): Yellow-orange spectrum
+#   - Priority 11-15 (MODERATE): Orange spectrum
+#   - Priority 16-20 (Controls/LOW): Red-gray spectrum
+#   - Active site: Red sticks
+#   - Brooch region: Magenta (critical reference)
+
+# Setup for publication quality
+set bgColor white
+lighting soft
+graphics silhouettes true
+set silhouetteWidth 2
+
+# Load structure
+open /Users/jeremylinsley/Documents/protein_modeling/structures/4I27.pdb
+
+# Overall structure view
+hide all
+show cartoons
+
+# Color entire protein by domain
+# Index finger (149-243): Light blue
+color :149-243 lightblue
+
+# Fingers (243-302): Wheat
+color :243-302 wheat
+
+# Palm (303-451): Tan
+color :303-451 tan
+
+# Thumb (452-510): Light coral
+color :452-510 lightcoral
+
+# =============================================================================
+# Highlight Active Site (RED STICKS)
+# =============================================================================
+show :343,345,457 atoms
+style :343,345,457 stick
+color :343,345,457 red
+size :343,345,457 stickRadius 0.3
+label :343,345,457 text "Active Site" height 1.5 bgColor white
+
+# =============================================================================
+# Highlight Brooch Region (MAGENTA - Critical Reference Point)
+# =============================================================================
+show :141-145 atoms
+color :141-145 magenta target c
+size :141-145 atomRadius 0.8
+transparency :141-145 20
+label :143 text "Brooch\n(YACQR)" height 2.0 bgColor white color magenta
+
+# =============================================================================
+# PRIORITY 1-5: HIGH Mechanistic Coupling (GREEN SPECTRUM)
+# =============================================================================
+
+# Priority 1: Site 146-147 (BEST CANDIDATE - Dark Green)
+show :146,147 atoms
+style :146,147 sphere
+color :146,147 darkgreen
+size :146,147 atomRadius 2.0
+transparency :146,147 0
+label :146 text "1: Site 146-147\nBrooch Interface\nHIGH" height 2.5 bgColor white color darkgreen
+
+# Priority 2: Site 281 (Fingers - Forest Green)
+show :281 atoms
+style :281 sphere
+color :281 forestgreen
+size :281 atomRadius 1.8
+transparency :281 0
+label :281 text "2: Site 281\nFingers\nMOD-HIGH" height 2.3 bgColor white color forestgreen
+
+# Priority 3: Site 230-231 (Lime Green)
+show :230,231 atoms
+style :230,231 sphere
+color :230,231 limegreen
+size :230,231 atomRadius 1.6
+transparency :230,231 0
+label :230 text "3: Site 230-231\nIndex-Fingers\nMODERATE" height 2.1 bgColor white color limegreen
+
+# Priority 4: Site 148 (Green)
+show :148 atoms
+style :148 sphere
+color :148 green
+size :148 atomRadius 1.6
+transparency :148 10
+label :148 text "4: Site 148" height 1.8 bgColor white color green
+
+# Priority 5: Site 475-480 (Yellow-Green)
+show :475,476,477,478,479,480 atoms
+style :475,476,477,478,479,480 sphere
+color :475,476,477,478,479,480 yellowgreen
+size :475,476,477,478,479,480 atomRadius 1.4
+transparency :475,476,477,478,479,480 10
+label :477 text "5: Site 475-480\nSD2-Loop1" height 1.8 bgColor white color yellowgreen
+
+# =============================================================================
+# PRIORITY 6-10: MODERATE-HIGH (YELLOW-ORANGE SPECTRUM)
+# =============================================================================
+
+# Priority 6: Site 150-155 (Yellow)
+show :150,151,152,153,154,155 atoms
+style :150,151,152,153,154,155 sphere
+color :150,151,152,153,154,155 yellow
+size :150,151,152,153,154,155 atomRadius 1.3
+transparency :150,151,152,153,154,155 20
+label :152 text "6: Site 150-155" height 1.6 bgColor white color gold
+
+# Priority 7: Site 420-423 (Gold)
+show :420,421,422,423 atoms
+style :420,421,422,423 sphere
+color :420,421,422,423 gold
+size :420,421,422,423 atomRadius 1.3
+transparency :420,421,422,423 20
+label :421 text "7: Loop2" height 1.6 bgColor white color orange
+
+# Priority 8: Site 232-240 (Light Orange)
+show :232,235,240 atoms
+style :232,235,240 sphere
+color :232,235,240 orange
+size :232,235,240 atomRadius 1.2
+transparency :232,235,240 25
+label :235 text "8: Site 232-240" height 1.5 bgColor white color darkorange
+
+# Priority 9: Site 282-290 (Dark Orange)
+show :282,285,290 atoms
+style :282,285,290 sphere
+color :282,285,290 darkorange
+size :282,285,290 atomRadius 1.2
+transparency :282,285,290 25
+label :285 text "9: Site 282-290" height 1.5 bgColor white color chocolate
+
+# Priority 10: Site 460-465 (Orange-Red)
+show :460,462,465 atoms
+style :460,462,465 sphere
+color :460,462,465 orangered
+size :460,462,465 atomRadius 1.2
+transparency :460,462,465 25
+label :462 text "10: Site 460-465" height 1.5 bgColor white color orangered
+
+# =============================================================================
+# PRIORITY 11-15: MODERATE (ORANGE-PINK SPECTRUM)
+# =============================================================================
+
+# Priority 11: Site 303-310
+show :303,305,310 atoms
+style :303,305,310 sphere
+color :303,305,310 salmon
+size :303,305,310 atomRadius 1.1
+transparency :303,305,310 30
+
+# Priority 12: Site 492-502
+show :492,497,502 atoms
+style :492,497,502 sphere
+color :492,497,502 lightsalmon
+size :492,497,502 atomRadius 1.1
+transparency :492,497,502 30
+
+# Priority 13: Site 243-250
+show :243,246,250 atoms
+style :243,246,250 sphere
+color :243,246,250 coral
+size :243,246,250 atomRadius 1.0
+transparency :243,246,250 35
+
+# Priority 14: Site 270-275
+show :270,272,275 atoms
+style :270,272,275 sphere
+color :270,272,275 lightcoral
+size :270,272,275 atomRadius 1.0
+transparency :270,272,275 35
+
+# Priority 15: Site 410-415
+show :410,412,415 atoms
+style :410,412,415 sphere
+color :410,412,415 pink
+size :410,412,415 atomRadius 1.0
+transparency :410,412,415 35
+
+# =============================================================================
+# PRIORITY 16-20: LOW / CONTROLS (GRAY-RED SPECTRUM)
+# =============================================================================
+
+# Priority 16: Site 180-190 (Structural control)
+show :180,185,190 atoms
+style :180,185,190 sphere
+color :180,185,190 lightgray
+size :180,185,190 atomRadius 0.9
+transparency :180,185,190 40
+
+# Priority 17: Site 340-350 (Negative control - TOO CLOSE TO ACTIVE SITE)
+show :340,345,350 atoms
+style :340,345,350 sphere
+color :340,345,350 crimson
+size :340,345,350 atomRadius 1.3
+transparency :340,345,350 20
+label :345 text "17: NEGATIVE\nCONTROL\n(Active Site)" height 1.8 bgColor white color crimson
+
+# Priority 18: Site 382-390 (Negative control - Loop1 disruption)
+show :382,385,390 atoms
+style :382,385,390 sphere
+color :382,385,390 firebrick
+size :382,385,390 atomRadius 1.2
+transparency :382,385,390 25
+label :385 text "18: NEGATIVE\n(Loop1)" height 1.6 bgColor white color firebrick
+
+# Priority 19: Site 500-510 (Negative control - weak coupling)
+show :500,505,510 atoms
+style :500,505,510 sphere
+color :500,505,510 gray
+size :500,505,510 atomRadius 0.9
+transparency :500,505,510 40
+
+# Priority 20: Site 160-170 (Structural control)
+show :160,165,170 atoms
+style :160,165,170 sphere
+color :160,165,170 darkgray
+size :160,165,170 atomRadius 0.9
+transparency :160,165,170 40
+
+# =============================================================================
+# Generate Publication Figures
+# =============================================================================
+
+# Figure 1: Overall structure with all sites
+view
+save /Users/jeremylinsley/Documents/protein_modeling/outputs/figures/Grant_All_Sites_Overview.png width 3000 height 3000 supersample 3
+
+# Figure 2: Zoom on top 3 priority sites (146-147, 281, 230-231)
+view :146,147,281,230,231,141-145,343,345,457 clip false
+zoom 0.5
+save /Users/jeremylinsley/Documents/protein_modeling/outputs/figures/Grant_Top3_Sites_Closeup.png width 3000 height 3000 supersample 3
+
+# Figure 3: Brooch region close-up showing Site 1 (146-147) mechanism
+view :141-155,460-465 clip false
+zoom 0.3
+save /Users/jeremylinsley/Documents/protein_modeling/outputs/figures/Grant_Site1_Brooch_Mechanism.png width 3000 height 3000 supersample 3
+
+# Figure 4: Side view showing domain architecture
+view
+turn y 90
+save /Users/jeremylinsley/Documents/protein_modeling/outputs/figures/Grant_All_Sites_Side.png width 3000 height 3000 supersample 3
+
+# Figure 5: Top view
+turn x 90
+save /Users/jeremylinsley/Documents/protein_modeling/outputs/figures/Grant_All_Sites_Top.png width 3000 height 3000 supersample 3
+
+# Reset view
+view
+
+# =============================================================================
+# Color Key Legend (Display in ChimeraX)
+# =============================================================================
+# Priority 1-5 (HIGH): Green spectrum → Best mechanistic coupling
+# Priority 6-10 (MOD-HIGH): Yellow-orange → Good candidates
+# Priority 11-15 (MODERATE): Orange-pink → Alternative sites
+# Priority 16-20 (Controls): Gray-red → Structural/negative controls
+#
+# Key Sites:
+#   - Brooch (141-145): Magenta - Critical coupling interface
+#   - Site 1 (146-147): Dark green - BEST CANDIDATE
+#   - Active Site: Red sticks - Catalytic residues
+#
+# Saved 5 publication figures to outputs/figures/
+# =============================================================================

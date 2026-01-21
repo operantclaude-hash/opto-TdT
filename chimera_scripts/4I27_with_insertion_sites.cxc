@@ -1,0 +1,150 @@
+# ChimeraX Script: TdT 4I27 with Top 5 Insertion Sites
+# Automatically generated based on flexibility analysis
+# Top sites: 146, 147, 231, 230, 281
+
+# Setup
+set bgColor white
+lighting soft
+graphics silhouettes true
+set silhouetteWidth 2
+
+# Load structure
+open ../structures/4I27.pdb
+
+# Overall structure view
+hide all
+show cartoons
+color bychain
+
+# Color by B-factor to show flexibility
+color bfactor palette blue:white:red range 20,60
+
+# Highlight active site residues (D343, D345, E457)
+show :343,345,457 atoms
+style :343,345,457 stick
+color :343,345,457 red
+size :343,345,457 stickRadius 0.25
+label :343,345,457 text "{0.name}{0.number}" height 1.5
+
+# Highlight metal binding residues
+show :343,345,434 atoms
+style :343,345,434 stick
+size :343,345,434 stickRadius 0.2
+
+# Highlight TOP 5 INSERTION SITES from analysis
+# Site 1: Residue 146 (ALA) - Score: 0.539
+show :146 atoms
+style :146 sphere
+color :146 green
+size :146 atomRadius 1.5
+transparency :146 30
+label :146 text "146-Top Site" height 2.0
+
+# Site 2: Residue 147 (VAL) - Score: 0.479
+show :147 atoms
+style :147 sphere
+color :147 limegreen
+size :147 atomRadius 1.4
+transparency :147 30
+label :147 text "147" height 1.8
+
+# Site 3: Residue 231 (ASP) - Score: 0.456
+show :231 atoms
+style :231 sphere
+color :231 forestgreen
+size :231 atomRadius 1.3
+transparency :231 30
+label :231 text "231" height 1.6
+
+# Site 4: Residue 230 (GLU) - Score: 0.447
+show :230 atoms
+style :230 sphere
+color :230 green
+size :230 atomRadius 1.2
+transparency :230 30
+label :230 text "230" height 1.6
+
+# Site 5: Residue 281 (LYS) - Score: 0.439
+show :281 atoms
+style :281 sphere
+color :281 mediumseagreen
+size :281 atomRadius 1.2
+transparency :281 30
+label :281 text "281" height 1.6
+
+# =============================================================================
+# Generate Publication Figures
+# =============================================================================
+
+# Figure 1: Overall structure with all sites
+view
+save ../outputs/figures/4I27_overview_with_sites.png width 2400 height 2400 supersample 3
+# Figure 1: Overview saved
+
+# Figure 2: Close-up on top insertion site (146)
+view :146 clip false
+zoom 0.3
+save ../outputs/figures/4I27_site146_closeup.png width 2400 height 2400 supersample 3
+# Figure 2: Site 146 close-up saved
+
+# Figure 3: Active site with nearby insertion sites
+view :343,345,457,146,147
+zoom 0.5
+save ../outputs/figures/4I27_active_site_context.png width 2400 height 2400 supersample 3
+# Figure 3: Active site context saved
+
+# Figure 4: Surface representation showing insertion sites
+hide cartoons
+surface
+color white
+transparency 30
+
+# Color insertion sites on surface
+color :146 green target s
+color :147 limegreen target s
+color :231 forestgreen target s
+transparency :146,147,231 0 target s
+
+# Active site on surface
+color :343,345,457 red target s
+transparency :343,345,457 0 target s
+
+view
+save ../outputs/figures/4I27_surface_with_sites.png width 2400 height 2400 supersample 3
+# Figure 4: Surface view saved
+
+# Figure 5: Two-panel view (overall + detail)
+~surface
+show cartoons
+windowsize 4800 2400
+split h
+
+# Left panel: overall
+view
+
+# Right panel: top site detail
+view :146,147
+zoom 0.4
+
+save ../outputs/figures/4I27_two_panel.png supersample 3
+# Figure 5: Two-panel view saved
+
+# =============================================================================
+# Summary - Check the Log window for completion message
+# =============================================================================
+# TdT 4I27 Visualization Complete!
+# Top 5 Insertion Sites (green spheres):
+#   1. Residue 146 (ALA) - Score: 0.539 - ~28Å from active site
+#   2. Residue 147 (VAL) - Score: 0.479 - ~24Å from active site
+#   3. Residue 231 (ASP) - Score: 0.456 - ~34Å from active site
+#   4. Residue 230 (GLU) - Score: 0.447 - ~34Å from active site
+#   5. Residue 281 (LYS) - Score: 0.439 - ~31Å from active site
+#
+# Active Site (red sticks): D343, D345, E457
+#
+# Figures saved to: ../outputs/figures/
+#   - 4I27_overview_with_sites.png
+#   - 4I27_site146_closeup.png
+#   - 4I27_active_site_context.png
+#   - 4I27_surface_with_sites.png
+#   - 4I27_two_panel.png
